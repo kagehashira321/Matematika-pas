@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062b49">
+<title>MATH OCEAN — Voyage of Knowledge</title>
+<style>
+:root{--navy:#062b49;--blue:#087eaa;--cyan:#43d6d0;--gold:#ffd166;--cream:#f4fbff;--ink:#102f45;--muted:#628095;--panel:rgba(255,255,255,.94);--shadow:0 18px 45px #00253b35}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(180deg,#062b49,#087eaa 60%,#43c9c5);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#app{max-width:1100px;margin:auto;min-height:100vh;padding:16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;color:white;gap:10px;margin-bottom:14px}
+.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--gold)}.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#ffffff20;border:1px solid #ffffff35;color:white;padding:7px 12px;border-radius:99px;font-size:13px}
+.screen{display:none}.screen.active{display:block}.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(140deg,#0a496cdd,#087eaaee),radial-gradient(circle at 80% 20%,#8df7e5,transparent 30%);color:white;padding:34px 26px;box-shadow:var(--shadow);min-height:420px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-130px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff08}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.02;margin:12px 0}.hero p{max-width:560px;color:#e2f7ff;line-height:1.7}
+.ship-art{font-size:100px;text-align:center;filter:drop-shadow(0 14px 9px #00283b66);animation:float 3s ease-in-out infinite;position:relative;z-index:1}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+.btn{padding:12px 18px;border-radius:14px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-2px)}.primary{background:var(--gold);color:#553c00;box-shadow:0 7px 0 #d39d36}.secondary{background:#e4f8fb;color:#07516f}.darkbtn{background:var(--navy);color:white}.ghost{background:#ffffff20;color:white;border:1px solid #ffffff50}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.panel{background:var(--panel);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:14px 0}.panel h2,.panel h3{margin-top:0}.muted{color:var(--muted);line-height:1.6}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 2px;color:white}
+.map{position:relative;overflow:hidden;min-height:490px;border-radius:24px;background:linear-gradient(180deg,#6bd5dc 0%,#1c9ebd 48%,#08749c 100%);box-shadow:var(--shadow);padding:22px}
+.map:before{content:"";position:absolute;inset:0;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px}
+.map-title{position:relative;color:#053b59;font-weight:900;font-size:22px}
+.route{position:absolute;left:10%;right:10%;top:52%;height:5px;border-top:4px dashed #fff9;transform:rotate(-8deg)}
+.island{position:absolute;width:145px;text-align:center;z-index:2}.island .land{font-size:48px;filter:drop-shadow(0 5px 3px #00445a55)}.island .name{font-size:12px;font-weight:900;background:#fff;border-radius:99px;padding:6px 9px;display:inline-block;color:#12435b;box-shadow:0 3px 8px #00445a33}.island.locked{filter:grayscale(1);opacity:.65}.island button{background:transparent;color:inherit;padding:0}.island button:disabled{cursor:not-allowed}
+#island1{left:5%;top:25%}#island2{left:39%;top:58%}#island3{right:3%;top:20%}
+.ship-marker{position:absolute;left:20%;top:57%;font-size:43px;z-index:4;transition:all 1.3s ease;filter:drop-shadow(0 4px 3px #00445a55)}
+.map-note{position:absolute;bottom:16px;left:18px;right:18px;background:#ffffffdf;border-radius:14px;padding:10px;text-align:center;font-size:13px;color:#17465d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.topic{border:1px solid #d8edf3;border-radius:17px;padding:16px;background:#f7fcff}.topic .emoji{font-size:30px}.topic h3{margin:8px 0}.topic p{font-size:13px;color:var(--muted);line-height:1.5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab{background:#e7f4f8;color:#24546a;padding:9px 13px;border-radius:99px;font-weight:700}.tab.active{background:var(--blue);color:white}
+.formula{background:#e9f8fb;border-left:4px solid var(--blue);padding:12px 14px;border-radius:10px;margin:10px 0;font-weight:750}
+.example{background:#fff8e5;border:1px solid #ffe3a0;padding:14px;border-radius:13px;line-height:1.65}
+.question-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:700}
+.progress{height:9px;border-radius:99px;background:#e2eef2;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:linear-gradient(90deg,#09a8b5,#52d9b7);width:0;transition:.3s}
+.question{font-size:21px;font-weight:850;line-height:1.4;margin:20px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#f1f8fb;border:2px solid #dcecf1;color:#153c50;border-radius:14px;padding:14px;text-align:left;font-weight:750}.answer:hover{border-color:var(--blue);background:#e6f8fb}.answer.correct{background:#e2faed;border-color:#24a96b}.answer.wrong{background:#fff0ed;border-color:#e36b58}.answer:disabled{cursor:default}
+.feedback{padding:13px;border-radius:12px;margin-top:13px;line-height:1.5;display:none}.feedback.show{display:block}.feedback.good{background:#e5f8ed;color:#12633c}.feedback.bad{background:#fff0e9;color:#8c3a25}
+.small{font-size:12px;color:var(--muted)}.center{text-align:center}.hidden{display:none!important}
+.badge{display:inline-block;background:#fff1c9;color:#795300;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+footer{text-align:center;color:#d6f5ff;font-size:12px;padding:20px}
+@media(max-width:600px){#app{padding:11px}.hero{padding:25px 20px;min-height:390px}.ship-art{font-size:80px}.answers{grid-template-columns:1fr}.map{min-height:510px}.island{width:112px}.island .land{font-size:40px}#island1{left:0;top:23%}#island2{left:34%;top:60%}#island3{right:0;top:20%}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header class="topbar">
+  <div class="brand">⚓ MATH <span>OCEAN</span></div>
+  <div class="stats"><div class="pill">⭐ <b id="totalScore">0</b> XP</div><div class="pill">🏅 <b id="rank">Pelaut Baru</b></div></div>
+ </header>
+
+ <section id="home" class="screen active">
+  <div class="hero">
+   <div class="eyebrow">VOYAGE OF KNOWLEDGE • KELAS IX SMP</div>
+   <h1>Jelajahi Lautan,<br>Taklukkan Matematika!</h1>
+   <p>Naiklah ke kapal petualanganmu. Kunjungi pulau-pulau ilmu, pelajari materi, pecahkan soal, dan kumpulkan XP untuk menjadi Kapten Matematika!</p>
+   <div class="ship-art">⛵</div>
+   <div class="actions"><button class="btn primary" onclick="startVoyage()">🚀 Mulai Berlayar</button><button class="btn ghost" onclick="showScreen('guide')">📖 Cara Bermain</button></div>
+  </div>
+  <div class="panel"><h2>🧭 Misi Kapten</h2><div class="cards">
+   <div class="topic"><div class="emoji">🏝️</div><h3>3 Pulau Materi</h3><p>Pelajari SPLDV, Transformasi Geometri, dan Peluang.</p></div>
+   <div class="topic"><div class="emoji">📝</div><h3>Tantangan Kuis</h3><p>Jawab soal pilihan ganda dan lihat pembahasannya.</p></div>
+   <div class="topic"><div class="emoji">🏆</div><h3>Kumpulkan XP</h3><p>Dapatkan poin dari jawaban benar dan selesaikan semua pos.</p></div>
+  </div></div>
+ </section>
+
+ <section id="guide" class="screen">
+  <div class="panel"><span class="badge">PANDUAN KAPTEN</span><h2>Bagaimana cara bermain?</h2>
+   <ol class="muted"><li>Tekan <b>Mulai Berlayar</b> untuk membuka peta lautan.</li><li>Pilih pulau yang tersedia. Pulau berikutnya terbuka setelah pos sebelumnya diselesaikan.</li><li>Di setiap pulau, buka bagian <b>Belajar Materi</b> untuk membaca ringkasan dan contoh.</li><li>Masuk ke <b>Mulai Kuis</b> untuk menjawab tantangan.</li><li>Jawaban benar menambah XP. Baca pembahasan agar semakin paham.</li><li>Selesaikan ketiga pulau untuk menuntaskan ekspedisi!</li></ol>
+   <button class="btn primary" onclick="startVoyage()">Siap berlayar ⚓</button> <button class="btn secondary" onclick="showScreen('home')">Kembali</button>
+  </div>
+ </section>
+
+ <section id="mapScreen" class="screen">
+  <div class="sectionhead"><div><div class="eyebrow">PETA EKSPEDISI</div><h2 style="margin:4px 0">Lautan Pengetahuan</h2></div><button class="btn ghost" onclick="showScreen('home')">⌂ Beranda</button></div>
+  <div class="map">
+   <div class="map-title">🗺️ THE THREE ISLANDS</div><div class="route"></div>
+   <div class="island" id="island1"><button onclick="openIsland(0)"><div class="land">🏝️</div><span class="name">Pos 1 • SPLDV</span></button></div>
+   <div class="island locked" id="island2"><button onclick="openIsland(1)" id="islandBtn2" disabled><div class="land">🗻</div><span class="name">Pos 2 • Transformasi</span></button></div>
+   <div class="island locked" id="island3"><button onclick="openIsland(2)" id="islandBtn3" disabled><div class="land">🌋</div><span class="name">Pos 3 • Peluang</span></button></div>
+   <div class="ship-marker" id="ship">⛵</div>
+   <div class="map-note" id="mapNote">⚓ Kapal siap berangkat! Pilih Pos 1 untuk memulai.</div>
+  </div>
+  <div class="panel"><h3>📍 Catatan perjalanan</h3><p class="muted" id="journeyText">Belum ada pos yang diselesaikan. Semangat, Kapten!</p></div>
+ </section>
+
+ <section id="islandScreen" class="screen">
+  <div class="sectionhead"><div><div class="eyebrow" id="islandEyebrow">POS 1</div><h2 id="islandTitle" style="margin:4px 0">Pulau SPLDV</h2></div><button class="btn ghost" onclick="showScreen('mapScreen')">🗺️ Peta</button></div>
+  <div class="panel">
+   <div class="tabs"><button class="tab active" id="learnTab" onclick="switchTab('learn')">📚 Belajar Materi</button><button class="tab" id="quizTab" onclick="switchTab('quiz')">⚔️ Tantangan Kuis</button></div>
+   <div id="learnContent"></div>
+   <div id="quizContent" class="hidden">
+    <div class="question-meta"><span id="quizLabel">Tantangan Pos</span><span id="questionCount">Soal 1/5</span></div>
+    <div class="progress"><div id="quizProgress"></div></div>
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answerList"></div>
+    <div id="feedback" class="feedback"></div>
+    <div class="actions"><button class="btn primary hidden" id="nextBtn" onclick="nextQuestion()">Soal Berikutnya ➜</button><button class="btn secondary hidden" id="finishBtn" onclick="finishQuiz()">Selesaikan Pos 🏁</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="resultScreen" class="screen">
+  <div class="panel center">
+   <div style="font-size:76px" id="resultEmoji">🏆</div><div class="eyebrow" style="color:#087eaa">HASIL TANTANGAN</div>
+   <h1 id="resultTitle">Pos berhasil ditaklukkan!</h1><p class="muted" id="resultText"></p>
+   <div class="cards" style="margin:20px 0"><div class="topic"><div class="small">JAWABAN BENAR</div><h2 id="correctCount">0/5</h2></div><div class="topic"><div class="small">XP DIDAPAT</div><h2 id="earnedXP">0 ⭐</h2></div></div>
+   <button class="btn primary" onclick="showScreen('mapScreen')">Lanjutkan Pelayaran 🗺️</button>
+  </div>
+ </section>
+ <footer>🌊 MATH OCEAN • Belajar sambil berpetualang • Kelas IX SMP</footer>
+</div>
+<script>
+const topics=[
+ {name:"Sistem Persamaan Linear Dua Variabel",short:"SPLDV",emoji:"🏝️",questions:[
+  {q:"Manakah yang merupakan bentuk persamaan linear dua variabel?",a:["2x + 3y = 12","x² + y = 8","3x = 12","xy = 10"],c:0,e:"SPLDV memiliki dua variabel berpangkat satu dan dihubungkan tanda sama dengan."},
+  {q:"Diketahui x + y = 10 dan x − y = 2. Nilai x adalah ...",a:["4","5","6","8"],c:2,e:"Jumlahkan kedua persamaan: 2x = 12, sehingga x = 6."},
+  {q:"Jika 2x + y = 11 dan x = 3, nilai y adalah ...",a:["3","5","6","8"],c:1,e:"Substitusi x = 3: 2(3) + y = 11, maka y = 5."},
+  {q:"Harga 2 buku dan 1 pensil Rp11.000. Harga 1 buku dan 1 pensil Rp7.000. Harga 1 buku adalah ...",a:["Rp3.000","Rp4.000","Rp5.000","Rp6.000"],c:1,e:"Misalkan b buku dan p pensil. 2b+p=11.000 dan b+p=7.000. Selisihnya b=4.000."},
+  {q:"Metode menyelesaikan SPLDV dengan menghilangkan salah satu variabel disebut ...",a:["Substitusi","Eliminasi","Refleksi","Rotasi"],c:1,e:"Eliminasi dilakukan dengan menjumlahkan atau mengurangkan persamaan agar satu variabel hilang."}
+ ],learn:`<h3>📘 Apa itu SPLDV?</h3><p class="muted">Sistem Persamaan Linear Dua Variabel adalah dua persamaan linear yang memiliki dua variabel, biasanya x dan y. Tujuannya mencari nilai x dan y yang memenuhi kedua persamaan.</p><div class="formula">Bentuk umum: ax + by = c<br>dx + ey = f</div><h3>🧠 Tiga metode penting</h3><div class="formula">1. Eliminasi — hilangkan salah satu variabel.</div><div class="formula">2. Substitusi — masukkan nilai/bentuk satu variabel ke persamaan lain.</div><div class="formula">3. Gabungan — gunakan eliminasi lalu substitusi.</div><div class="example"><b>Contoh:</b><br>x + y = 8<br>x − y = 2<br>Jumlahkan: 2x = 10 → x = 5.<br>Masukkan ke x + y = 8 → y = 3.<br><b>Jawaban: x = 5 dan y = 3.</b></div><p class="muted"><b>Tips UAS:</b> Rapikan koefisien variabel, samakan angka pengali saat eliminasi, lalu cek hasil ke dua persamaan.</p>`},
+ {name:"Transformasi Geometri",short:"Transformasi",emoji:"🗻",questions:[
+  {q:"Transformasi yang menggeser suatu titik tanpa mengubah bentuk dan ukurannya disebut ...",a:["Rotasi","Refleksi","Translasi","Dilatasi"],c:2,e:"Translasi adalah pergeseran titik atau bangun dengan jarak dan arah tertentu."},
+  {q:"Titik A(2, 3) ditranslasikan oleh (4, −1). Bayangan A adalah ...",a:["(6, 2)","(−2, 4)","(6, 4)","(−6, 2)"],c:0,e:"Tambahkan koordinat: (2+4, 3−1) = (6, 2)."},
+  {q:"Bayangan titik (3, 5) oleh refleksi terhadap sumbu-X adalah ...",a:["(−3, 5)","(3, −5)","(−3, −5)","(5, 3)"],c:1,e:"Refleksi sumbu-X mengubah (x, y) menjadi (x, −y)."},
+  {q:"Rotasi 90° berlawanan arah jarum jam terhadap titik pusat O(0,0) mengubah (x,y) menjadi ...",a:["(y, −x)","(−x, −y)","(−y, x)","(x, −y)"],c:2,e:"Aturan rotasi 90° berlawanan arah jarum jam: (x,y) → (−y,x)."},
+  {q:"Dilatasi berpusat di O dengan faktor skala 2 mengubah titik (−2, 3) menjadi ...",a:["(−1, 1,5)","(−4, 6)","(4, −6)","(0, 5)"],c:1,e:"Kalikan setiap koordinat dengan 2: (−2×2, 3×2) = (−4, 6)."}
+ ],learn:`<h3>📘 Apa itu Transformasi Geometri?</h3><p class="muted">Transformasi geometri adalah perubahan posisi, arah, atau ukuran suatu titik/bangun pada bidang koordinat.</p><div class="formula">1. Translasi (pergeseran): (x,y) → (x+a, y+b)</div><div class="formula">2. Refleksi (pencerminan):<br>Sumbu-X: (x,−y)<br>Sumbu-Y: (−x,y)<br>Titik O: (−x,−y)<br>Garis y=x: (y,x)</div><div class="formula">3. Rotasi pusat O:<br>90°: (−y,x)<br>180°: (−x,−y)<br>270°: (y,−x)</div><div class="formula">4. Dilatasi pusat O faktor k: (x,y) → (kx,ky)</div><div class="example"><b>Contoh translasi:</b><br>A(2,3) digeser oleh T(4,−1).<br>A′ = (2+4, 3−1) = <b>(6,2)</b>.</div><p class="muted"><b>Tips UAS:</b> Perhatikan tanda positif/negatif dan pusat transformasi. Rotasi 90° di atas berarti berlawanan arah jarum jam.</p>`},
+ {name:"Peluang",short:"Peluang",emoji:"🌋",questions:[
+  {q:"Sebuah dadu bersisi enam dilempar sekali. Peluang muncul angka 4 adalah ...",a:["1/2","1/3","1/6","4/6"],c:2,e:"Ada 1 hasil yang diinginkan dari 6 kemungkinan sama mungkin, jadi 1/6."},
+  {q:"Sebuah koin dilempar sekali. Peluang muncul gambar adalah ...",a:["0","1/4","1/2","1"],c:2,e:"Koin memiliki dua sisi dengan peluang sama: 1/2."},
+  {q:"Dalam kantong ada 3 bola merah dan 2 bola biru. Peluang mengambil bola merah adalah ...",a:["2/5","3/5","1/5","3/2"],c:1,e:"Jumlah bola 5, bola merah 3. Peluang = 3/5."},
+  {q:"Jumlah seluruh hasil yang mungkin pada pelemparan satu dadu adalah ...",a:["2","4","6","8"],c:2,e:"Ruang sampel dadu: {1,2,3,4,5,6}, jumlahnya 6."},
+  {q:"Peluang suatu kejadian yang mustahil terjadi adalah ...",a:["0","1/2","1","2"],c:0,e:"Kejadian mustahil memiliki peluang 0, sedangkan kejadian pasti memiliki peluang 1."}
+ ],learn:`<h3>📘 Apa itu Peluang?</h3><p class="muted">Peluang adalah ukuran kemungkinan terjadinya suatu kejadian. Nilainya dari 0 sampai 1.</p><div class="formula">P(A) = n(A) / n(S)<br>n(A) = banyak hasil yang diinginkan<br>n(S) = banyak seluruh hasil yang mungkin</div><h3>🎲 Istilah penting</h3><div class="formula">Ruang sampel (S): semua hasil yang mungkin.</div><div class="formula">Kejadian (A): hasil yang kita inginkan.</div><div class="formula">Peluang komplemen: P(Aᶜ) = 1 − P(A).</div><div class="example"><b>Contoh:</b><br>Satu dadu dilempar. Peluang muncul angka genap?<br>S = {1,2,3,4,5,6} → n(S)=6<br>A = {2,4,6} → n(A)=3<br>P(A) = 3/6 = <b>1/2</b>.</div><p class="muted"><b>Tips UAS:</b> Tentukan dulu semua kemungkinan, lalu hitung berapa hasil yang sesuai dengan pertanyaan. Sederhanakan pecahan jika bisa.</p>`}
+];
+let score=0,completed=[false,false,false],currentIsland=0,questionIndex=0,correct=0,answered=false,earned=0;
+const $=id=>document.getElementById(id);
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function updateStats(){$('totalScore').textContent=score;$('rank').textContent=score>=120?'Laksamana':score>=60?'Kapten Muda':score>=20?'Navigator':'Pelaut Baru';}
+function startVoyage(){updateMap();showScreen('mapScreen');}
+function updateMap(){
+ for(let i=0;i<3;i++){let unlocked=i===0||completed[i-1];$('island'+(i+1)).classList.toggle('locked',!unlocked);if(i>0)$('islandBtn'+(i+1)).disabled=!unlocked;}
+ let done=completed.filter(Boolean).length;$('journeyText').textContent=done===3?'Hebat! Semua pulau telah ditaklukkan. Kamu adalah penjelajah matematika sejati!':`${done} dari 3 pos selesai. ${3-done} pos masih menunggu untuk ditaklukkan.`;
+ $('mapNote').textContent=done===3?'🏆 Ekspedisi selesai! Semua pulau berhasil kamu taklukkan.':`⚓ ${done} dari 3 pos telah selesai. Lanjutkan perjalanan, Kapten!`;
+}
+function openIsland(i){if(i>0&&!completed[i-1])return;currentIsland=i;let t=topics[i];$('islandEyebrow').textContent=`POS ${i+1} • ${t.short.toUpperCase()}`;$('islandTitle').textContent=t.emoji+' '+t.name;$('learnContent').innerHTML=t.learn;switchTab('learn');showScreen('islandScreen');}
+function switchTab(tab){$('learnContent').classList.toggle('hidden',tab!=='learn');$('quizContent').classList.toggle('hidden',tab!=='quiz');$('learnTab').classList.toggle('active',tab==='learn');$('quizTab').classList.toggle('active',tab==='quiz');if(tab==='quiz')beginQuiz();}
+function beginQuiz(){questionIndex=0;correct=0;earned=0;renderQuestion();}
+function renderQuestion(){
+ let q=topics[currentIsland].questions[questionIndex];answered=false;$('feedback').className='feedback';$('feedback').textContent='';$('nextBtn').classList.add('hidden');$('finishBtn').classList.add('hidden');
+ $('quizLabel').textContent=`⚔️ Pos ${currentIsland+1} • ${topics[currentIsland].short}`;$('questionCount').textContent=`Soal ${questionIndex+1}/${topics[currentIsland].questions.length}`;$('quizProgress').style.width=`${questionIndex/topics[currentIsland].questions.length*100}%`;$('questionText').textContent=q.q;
+ $('answerList').innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>chooseAnswer(i);$('answerList').appendChild(b);});
+}
+function chooseAnswer(i){if(answered)return;answered=true;let q=topics[currentIsland].questions[questionIndex];let buttons=[...$('answerList').children];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');if(j===i&&i!==q.c)b.classList.add('wrong');});
+ let good=i===q.c;if(good){correct++;earned+=10;score+=10;updateStats();}
+ let f=$('feedback');f.className='feedback show '+(good?'good':'bad');f.innerHTML=(good?'✅ <b>Jawaban benar! +10 XP</b>':'❌ <b>Belum tepat.</b> Jawaban yang benar: <b>'+q.a[q.c]+'</b>')+'<br>'+q.e;
+ $('quizProgress').style.width=`${(questionIndex+1)/topics[currentIsland].questions.length*100}%`;
+ if(questionIndex<topics[currentIsland].questions.length-1)$('nextBtn').classList.remove('hidden');else $('finishBtn').classList.remove('hidden');
+}
+function nextQuestion(){questionIndex++;renderQuestion();}
+function finishQuiz(){
+ let passed=correct>=3;completed[currentIsland]=passed||completed[currentIsland];$('resultEmoji').textContent=passed?'🏆':'🧭';$('resultTitle').textContent=passed?'Pos berhasil ditaklukkan!':'Terus berlatih, Kapten!';
+ $('resultText').textContent=passed?'Kamu berhasil menyelesaikan tantangan '+topics[currentIsland].short+'. '+(currentIsland<2?'Pos berikutnya kini terbuka!':'Seluruh ekspedisi telah selesai!'):'Kamu membutuhkan minimal 3 jawaban benar untuk membuka pos berikutnya. Pelajari materi lalu coba lagi!';
+ $('correctCount').textContent=correct+'/5';$('earnedXP').textContent=earned+' ⭐';updateMap();showScreen('resultScreen');
+}
+updateStats();updateMap();
+</script>
+</body>
+</html>
